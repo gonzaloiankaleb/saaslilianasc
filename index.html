@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>InduLiliana - Inicio</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ecc113",
+                        "primary-dark": "#d4ad11",
+                        "background-light": "#f8f8f6",
+                        "background-dark": "#221e10",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-[#1b190d] dark:text-[#f3f1e7] font-display min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header
+        class="sticky top-0 z-50 bg-[#fcfbf8] dark:bg-[#2a2618] border-b border-[#f3f1e7] dark:border-[#3e3a2b] px-4 lg:px-10 py-3 shadow-sm">
+        <div class="flex items-center justify-between gap-4 max-w-[1440px] mx-auto w-full">
+            <!-- Logo -->
+            <div class="flex items-center gap-2 lg:gap-4 shrink-0">
+                <div class="size-8 text-primary">
+                    <svg fill="currentColor" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                        <path clip-rule="evenodd"
+                            d="M24 0.757355L47.2426 24L24 47.2426L0.757355 24L24 0.757355ZM21 35.7574V12.2426L9.24264 24L21 35.7574Z"
+                            fill-rule="evenodd"></path>
+                    </svg>
+                </div>
+                <h2 class="text-[#1b190d] dark:text-white text-xl font-bold tracking-tight hidden md:block">InduLiliana
+                </h2>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="flex-1 max-w-xl px-4 lg:px-8">
+                <div class="relative w-full group">
+                    <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-[#9a8a4c]">
+                        <span class="material-symbols-outlined">search</span>
+                    </div>
+                    <input id="searchInput"
+                        class="block w-full rounded-lg border-0 bg-[#f3f1e7] dark:bg-[#3e3a2b] py-2.5 pl-10 pr-4 text-[#1b190d] dark:text-white placeholder:text-[#9a8a4c] focus:ring-2 focus:ring-primary transition-all"
+                        placeholder="Buscar productos..." type="text" autocomplete="off" />
+
+                    <!-- Predictive Search Results -->
+                    <div id="searchResults"
+                        class="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-[#2a2618] rounded-xl border border-[#f3f1e7] dark:border-[#3e3a2b] shadow-xl z-50 hidden max-h-[400px] overflow-y-auto">
+                        <!-- Results injected here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Actions -->
+            <div class="flex items-center gap-4 lg:gap-6 shrink-0">
+                <nav class="hidden lg:flex items-center gap-6">
+                    <a class="text-primary text-sm font-bold" href="index.html">Inicio</a>
+                    <a class="text-[#1b190d] dark:text-gray-300 hover:text-primary transition-colors text-sm font-medium"
+                        href="pages/admin-login.html">
+                        Admin
+                    </a>
+                </nav>
+                <div class="flex gap-3">
+                    <button onclick="window.location.href='pages/cart.html'"
+                        class="flex items-center gap-2 bg-primary hover:bg-primary-dark transition-colors px-4 py-2 rounded-lg text-[#1b190d] font-bold text-sm shadow-sm group relative">
+                        <span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+                        <span class="hidden sm:inline">Carrito</span>
+                        <span data-cart-badge
+                            class="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-[1440px] mx-auto px-4 lg:px-10 py-6">
+        <!-- Header -->
+        <div class="flex flex-col gap-4 mb-8">
+            <div class="flex items-center gap-2 text-sm text-[#9a8a4c]">
+                <span class="font-medium text-[#1b190d] dark:text-white">Inicio</span>
+            </div>
+            <div class="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                    <h1 class="text-3xl md:text-4xl font-bold text-[#1b190d] dark:text-white tracking-tight">Nuestros
+                        Productos</h1>
+                    <p class="text-[#9a8a4c] mt-2 text-sm md:text-base">Explora nuestra colección. Elige la
+                        cantidad que necesites.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            <!-- Sidebar Filters -->
+            <aside class="hidden lg:block lg:col-span-1 space-y-6">
+                <div class="flex items-center justify-between pb-2 border-b border-[#e7e3cf] dark:border-[#3e3a2b]">
+                    <h3 class="font-bold text-lg text-[#1b190d] dark:text-white">Filtros</h3>
+                    <button onclick="clearFilters()"
+                        class="text-xs font-medium text-[#9a8a4c] hover:text-primary uppercase tracking-wider">Limpiar</button>
+                </div>
+
+                <!-- Categories -->
+                <div
+                    class="bg-white dark:bg-[#2a2618] rounded-xl border border-[#e7e3cf] dark:border-[#3e3a2b] overflow-hidden p-4">
+                    <h4 class="font-semibold text-sm mb-3">Categoría</h4>
+                    <div id="categoryFilters" class="space-y-2">
+                        <!-- Categories will be loaded here -->
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Product Grid -->
+            <div class="col-span-1 lg:col-span-3">
+                <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Products will be loaded here -->
+                </div>
+
+                <!-- Loading State -->
+                <div id="loadingState" class="hidden">
+                    <div class="flex flex-col items-center justify-center py-12">
+                        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+                        <p class="mt-4 text-gray-500">Cargando productos...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer
+        class="mt-auto border-t border-[#f3f1e7] dark:border-[#3e3a2b] bg-white dark:bg-[#2a2618] py-8 px-4 lg:px-10">
+        <div
+            class="max-w-[1440px] mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-[#9a8a4c]">
+            <p>© <span id="currentYear"></span> InduLiliana. Todos los derechos reservados.</p>
+            <script>document.getElementById('currentYear').textContent = new Date().getFullYear();</script>
+            <div class="flex gap-6">
+                <a class="hover:text-primary" href="#">Términos y Condiciones</a>
+                <a class="hover:text-primary" href="#">Política de Privacidad</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Quick View Modal -->
+    <div id="quickViewModal" class="fixed inset-0 z-[100] hidden" role="dialog" aria-modal="true">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity" onclick="closeQuickView()"></div>
+
+        <!-- Modal Panel -->
+        <div class="relative flex min-h-full items-center justify-center p-4">
+            <div
+                class="relative w-full max-w-4xl bg-white dark:bg-[#2a2618] rounded-2xl shadow-2xl overflow-hidden transform transition-all">
+
+                <!-- Close Button -->
+                <button onclick="closeQuickView()"
+                    class="absolute top-4 right-4 z-10 p-2 rounded-full bg-white/10 hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+                    <span class="material-symbols-outlined text-[#1b190d] dark:text-white">close</span>
+                </button>
+
+                <!-- Modal Content -->
+                <div id="quickViewContent" class="grid grid-cols-1 md:grid-cols-2">
+                    <!-- Loading State -->
+                    <div class="col-span-2 flex justify-center py-20">
+                        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts (Adjusted paths for root directory) -->
+    <script src="js/config.js"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/utils.js"></script>
+
+    <script>
+        // Page State
+        let currentCategory = null;
+        let allProducts = [];
+
+        // Load categories
+        async function loadCategories() {
+            const categories = await API.getCategories();
+            const container = document.getElementById('categoryFilters');
+
+            container.innerHTML = categories.map(cat => `
+        <label class="flex items-center gap-3 cursor-pointer group/item">
+            <input 
+                type="radio" 
+                name="category" 
+                value="${cat.id}"
+                onchange="filterByCategory('${cat.id}')"
+                class="rounded-full border-[#d1cdbc] text-primary focus:ring-primary bg-transparent"
+            />
+            <span class="text-sm text-[#5c5846] dark:text-[#d1cdbc] group-hover/item:text-[#1b190d] dark:group-hover/item:text-white transition-colors">
+                ${cat.name}
+            </span>
+        </label>
+    `).join('');
+        }
+
+        // Load products
+        async function loadProducts(filters = {}) {
+            const grid = document.getElementById('productsGrid');
+            const loading = document.getElementById('loadingState');
+
+            // Show loading
+            grid.classList.add('hidden');
+            loading.classList.remove('hidden');
+
+            try {
+                const products = await API.getProducts(filters);
+                allProducts = products;
+
+                if (products.length === 0) {
+                    grid.innerHTML = `
+                <div class="col-span-full flex flex-col items-center justify-center py-12">
+                    <span class="material-symbols-outlined text-gray-400 text-5xl">inbox</span>
+                    <p class="mt-4 text-gray-500">No se encontraron productos</p>
+                </div>
+            `;
+                } else {
+                    grid.innerHTML = products.map(product => createProductCard(product)).join('');
+                }
+            } catch (error) {
+                console.error('Error loading products:', error);
+                grid.innerHTML = `
+            <div class="col-span-full flex flex-col items-center justify-center py-12">
+                <span class="material-symbols-outlined text-red-500 text-5xl">error</span>
+                <p class="mt-4 text-gray-700">Error al cargar productos</p>
+            </div>
+        `;
+            } finally {
+                grid.classList.remove('hidden');
+                loading.classList.add('hidden');
+            }
+        }
+
+        // Create product card HTML (Adjusted link path)
+        function createProductCard(product) {
+            const minPrice = Utils.getMinPrice(product.variants);
+            const imageUrl = product.base_image_url || Utils.PLACEHOLDER_IMAGE;
+
+            return `
+        <div class="group flex flex-col bg-white dark:bg-[#2a2618] rounded-xl border border-[#f3f1e7] dark:border-[#3e3a2b] overflow-hidden hover:shadow-lg hover:border-primary/30 transition-all duration-300">
+            <div class="relative aspect-[3/4] overflow-hidden bg-gray-100">
+                <img 
+                    alt="${product.name}" 
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                    src="${imageUrl}"
+                />
+                <button 
+                    onclick="openQuickView('${product.slug}')"
+                    class="absolute bottom-3 right-3 size-10 flex items-center justify-center rounded-full bg-white text-[#1b190d] shadow-md translate-y-12 group-hover:translate-y-0 transition-transform duration-300 hover:bg-primary hover:text-black"
+                    title="Vista Rápida">
+                    <span class="material-symbols-outlined">visibility</span>
+                </button>
+            </div>
+            <div class="p-4 flex flex-col flex-1 gap-2">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h3 class="font-bold text-[#1b190d] dark:text-white leading-tight">${product.name}</h3>
+                        <p class="text-xs text-[#9a8a4c] mt-1">${product.category?.name || ''}</p>
+                    </div>
+                </div>
+                <div class="mt-auto pt-3 border-t border-dashed border-[#e7e3cf] dark:border-[#3e3a2b]">
+                    <div class="flex items-end justify-between mb-3">
+                        <div class="flex flex-col">
+                            <span class="text-xs text-gray-500 dark:text-gray-400">Desde</span>
+                            <span class="text-lg font-bold text-[#1b190d] dark:text-white">${Utils.formatCurrency(minPrice)}</span>
+                        </div>
+                    </div>
+                    <button 
+                        onclick="viewProduct('${product.slug}')"
+                        class="w-full py-2.5 bg-primary/10 hover:bg-primary text-[#1b190d] rounded-lg font-bold text-sm transition-colors border border-primary/20 hover:border-primary flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined text-[18px]">visibility</span>
+                        Ver Detalles
+                    </button>
+                </div>
+            </div>
+        </div>
+    `;
+        }
+
+        // Filter by category
+        function filterByCategory(categoryId) {
+            currentCategory = categoryId;
+            loadProducts({ category: categoryId });
+        }
+
+        // Clear filters
+        function clearFilters() {
+            currentCategory = null;
+            document.querySelectorAll('input[name="category"]').forEach(input => input.checked = false);
+            loadProducts();
+        }
+
+        // View product (Adjusted path)
+        function viewProduct(slug) {
+            window.location.href = `pages/product-detail.html?slug=${slug}`;
+        }
+
+        // Search functionality with Autocomplete
+        const searchInput = document.getElementById('searchInput');
+        const searchResults = document.getElementById('searchResults');
+        let searchDebounceTimeout;
+
+        // ... (existing search logic) ...
+
+        // Quick View Logic
+        let quickViewProduct = null;
+        let qvSelectedVariant = null;
+        let qvSelectedSize = null;
+        let qvSelectedColor = null;
+        let qvQuantity = 1;
+
+        async function openQuickView(slug) {
+            const modal = document.getElementById('quickViewModal');
+            const content = document.getElementById('quickViewContent');
+
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+
+            // Show loading
+            content.innerHTML = `
+                <div class="col-span-2 flex justify-center py-20">
+                    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+                </div>
+            `;
+
+            try {
+                const product = await API.getProduct(slug);
+                if (!product) throw new Error('Product not found');
+
+                quickViewProduct = product;
+
+                // Initialize selection state
+                const sizes = Utils.getAvailableSizes(product.variants);
+                const colors = Utils.getAvailableColors(product.variants);
+                qvQuantity = 1;
+                qvSelectedSize = sizes.length === 1 ? sizes[0] : null;
+                qvSelectedColor = colors.length === 1 ? colors[0] : null;
+
+                renderQuickView();
+            } catch (error) {
+                console.error(error);
+                content.innerHTML = `<div class="col-span-2 text-center py-10 text-red-500">Error al cargar producto</div>`;
+            }
+        }
+
+        function closeQuickView() {
+            document.getElementById('quickViewModal').classList.add('hidden');
+            document.body.style.overflow = '';
+            quickViewProduct = null;
+        }
+
+        function renderQuickView() {
+            if (!quickViewProduct) return;
+
+            // Initial selection logic (same as product detail)
+            const sizes = Utils.getAvailableSizes(quickViewProduct.variants);
+            const colors = Utils.getAvailableColors(quickViewProduct.variants);
+
+            // Simple product case
+            if (sizes.length === 0 && colors.length === 0 && quickViewProduct.variants.length > 0) {
+                qvSelectedVariant = quickViewProduct.variants[0];
+            }
+
+            // Update qvSelectedVariant based on current selection
+            if (qvSelectedSize && qvSelectedColor) {
+                qvSelectedVariant = Utils.findVariant(quickViewProduct.variants, qvSelectedSize, qvSelectedColor);
+            }
+
+            // Render HTML
+            const minPrice = Utils.getMinPrice(quickViewProduct.variants);
+            const content = document.getElementById('quickViewContent');
+
+            content.innerHTML = `
+                <!-- Image -->
+                <div class="bg-gray-100 dark:bg-[#221e10] aspect-[4/5] md:aspect-auto h-64 md:h-full relative overflow-hidden">
+                    <img src="${quickViewProduct.base_image_url || Utils.PLACEHOLDER_IMAGE}" 
+                         class="w-full h-full object-cover" alt="${quickViewProduct.name}">
+                </div>
+
+                <!-- Info -->
+                <div class="p-6 md:p-8 flex flex-col h-full overflow-y-auto max-h-[80vh]">
+                    <h2 class="text-2xl font-bold text-[#1b190d] dark:text-white mb-2">${quickViewProduct.name}</h2>
+                    <div class="text-xl font-bold text-[#1b190d] dark:text-white mb-4">
+                        Desde ${Utils.formatCurrency(minPrice)}
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-300 text-sm mb-6 line-clamp-3">
+                        ${quickViewProduct.description || ''}
+                    </p>
+
+                    <!-- Selectors -->
+                    <div class="space-y-4 mb-6">
+                        ${sizes.length > 0 ? `
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500 mb-2">Talla</label>
+                            <div class="flex flex-wrap gap-2">
+                                ${sizes.map(s => `
+                                    <button onclick="qvSelectSize('${s}')" 
+                                            class="qv-size-btn px-3 py-1 border rounded-md text-sm ${qvSelectedSize === s ? 'bg-primary border-primary text-black font-bold' : 'border-gray-200 dark:border-gray-700'}">
+                                        ${s}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>` : ''}
+
+                        ${colors.length > 0 ? `
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500 mb-2">Color</label>
+                            <div class="flex flex-wrap gap-2">
+                                ${colors.map(c => `
+                                    <button onclick="qvSelectColor('${c}')" 
+                                            class="qv-color-btn px-3 py-1 border rounded-md text-sm ${qvSelectedColor === c ? 'bg-primary border-primary text-black font-bold' : 'border-gray-200 dark:border-gray-700'}">
+                                        ${c}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>` : ''}
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="mt-auto pt-4 border-t border-gray-100 dark:border-white/10">
+                        <div class="flex items-center gap-4 mb-4">
+                             <div class="flex items-center border border-gray-200 dark:border-gray-700 rounded-lg">
+                                <button onclick="qvUpdateQty(-1)" class="px-3 py-2 hover:bg-gray-50 dark:hover:bg-white/5">-</button>
+                                <input type="number" readonly value="1" id="qvQtyInput" class="w-10 text-center bg-transparent border-0 text-sm font-bold p-0">
+                                <button onclick="qvUpdateQty(1)" class="px-3 py-2 hover:bg-gray-50 dark:hover:bg-white/5">+</button>
+                            </div>
+                            <div class="flex-1 text-right">
+                                <span id="qvPrice" class="text-lg font-bold block">-</span>
+                            </div>
+                        </div>
+                        <button id="qvAddBtn" onclick="qvAddToCart()" disabled
+                                class="w-full bg-primary hover:bg-primary-dark text-black font-bold py-3 rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                            Agregar al Carrito
+                        </button>
+                         <button onclick="window.location.href='pages/product-detail.html?slug=${quickViewProduct.slug}'" 
+                                class="w-full mt-2 text-primary text-sm font-medium hover:underline">
+                            Ver detalles completos
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            qvUpdateSelection();
+        }
+
+        // Quick View Helpers
+        function qvSelectSize(s) { qvSelectedSize = s; renderQuickView(); }
+        function qvSelectColor(c) { qvSelectedColor = c; renderQuickView(); }
+
+        function qvUpdateQty(delta) {
+            // Find max stock
+            let maxStock = 999;
+            if (qvSelectedVariant && qvSelectedVariant.attributes?.stock) maxStock = qvSelectedVariant.attributes.stock;
+
+            qvQuantity = Math.max(1, Math.min(qvQuantity + delta, maxStock));
+            document.getElementById('qvQtyInput').value = qvQuantity;
+        }
+
+        function qvUpdateSelection() {
+            if (qvSelectedSize && qvSelectedColor) {
+                qvSelectedVariant = Utils.findVariant(quickViewProduct.variants, qvSelectedSize, qvSelectedColor);
+            }
+            // Simple products
+            if (!qvSelectedVariant && quickViewProduct.variants.length > 0 &&
+                Utils.getAvailableSizes(quickViewProduct.variants).length === 0 &&
+                Utils.getAvailableColors(quickViewProduct.variants).length === 0) {
+                qvSelectedVariant = quickViewProduct.variants[0];
+            }
+
+            const btn = document.getElementById('qvAddBtn');
+            const priceEl = document.getElementById('qvPrice');
+
+            if (qvSelectedVariant) {
+                btn.disabled = false;
+                priceEl.textContent = Utils.formatCurrency(qvSelectedVariant.price * qvQuantity);
+            } else {
+                btn.disabled = true;
+                priceEl.textContent = '-';
+            }
+        }
+
+        function qvAddToCart() {
+            if (!qvSelectedVariant) return;
+            const item = {
+                product_id: quickViewProduct.id,
+                variant_id: qvSelectedVariant.id,
+                product_ref: qvSelectedVariant.sku,
+                product_name: quickViewProduct.name,
+                size: qvSelectedSize,
+                color: qvSelectedColor,
+                quantity: qvQuantity,
+                unit_price: parseFloat(qvSelectedVariant.price),
+                subtotal: parseFloat(qvSelectedVariant.price) * qvQuantity,
+                image_url: quickViewProduct.base_image_url,
+                stock: qvSelectedVariant.attributes?.stock || 999
+            };
+            Cart.add(item);
+            Utils.showToast('Producto agregado al carrito', 'success');
+            closeQuickView();
+        }
+
+        // Expose to window
+        window.openQuickView = openQuickView;
+        window.closeQuickView = closeQuickView;
+        window.qvSelectSize = qvSelectSize;
+        window.qvSelectColor = qvSelectColor;
+        window.qvUpdateQty = qvUpdateQty;
+        window.qvAddToCart = qvAddToCart;
+
+
+        if (searchInput && searchResults) {
+            // Close results when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                    searchResults.classList.add('hidden');
+                }
+            });
+
+            // Handle input
+            searchInput.addEventListener('input', (e) => {
+                const query = e.target.value.trim();
+
+                // Clear previous timeout
+                if (searchDebounceTimeout) clearTimeout(searchDebounceTimeout);
+
+                if (query.length < 2) {
+                    searchResults.classList.add('hidden');
+                    searchResults.innerHTML = '';
+                    // Optional: revert main grid to all products or keep current category
+                    if (query.length === 0) loadProducts({ category: currentCategory });
+                    return;
+                }
+
+                // Set debounce
+                searchDebounceTimeout = setTimeout(async () => {
+                    // Show loading in dropdown? Or just wait.
+                    // Autocomplete fetch
+                    const products = await API.getProducts({ search: query, limit: 5 });
+                    renderSearchResults(products);
+
+                    // Also filter main grid (optional, but good UX)
+                    loadProducts({ search: query, category: currentCategory });
+                }, 300);
+            });
+        }
+
+        function renderSearchResults(products) {
+            if (products.length === 0) {
+                searchResults.innerHTML = `
+                    <div class="p-4 text-center text-sm text-gray-500">
+                        No se encontraron productos
+                    </div>
+                `;
+            } else {
+                searchResults.innerHTML = products.map(product => `
+                    <div onclick="window.location.href='pages/product-detail.html?slug=${product.slug}'"
+                         class="flex items-center gap-4 p-3 hover:bg-gray-50 dark:hover:bg-white/5 cursor-pointer border-b border-gray-100 dark:border-white/5 last:border-0 transition-colors">
+                        <div class="size-12 rounded-lg bg-gray-100 overflow-hidden shrink-0">
+                            <img src="${product.base_image_url || Utils.PLACEHOLDER_IMAGE}" 
+                                 class="w-full h-full object-cover" alt="${product.name}">
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-medium text-[#1b190d] dark:text-white truncate">${product.name}</h4>
+                            <div class="flex items-center gap-2 text-xs text-[#9a8a4c] mt-0.5">
+                                <span>${product.category?.name || 'Producto'}</span>
+                                <span>•</span>
+                                <span class="font-bold text-primary-dark">${Utils.formatCurrency(Utils.getMinPrice(product.variants))}</span>
+                            </div>
+                        </div>
+                        <span class="material-symbols-outlined text-gray-400 text-[20px]">chevron_right</span>
+                    </div>
+                `).join('');
+
+                // Add "View all results" link if needed, but for now just list
+            }
+            searchResults.classList.remove('hidden');
+        }
+
+    </script>
+
+    <script>
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', async () => {
+            console.log("App Started");
+            await loadCategories();
+            await loadProducts();
+        });
+    </script>
+</body>
+
+</html>
